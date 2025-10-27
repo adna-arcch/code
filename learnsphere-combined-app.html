@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnSphere AI - Your AI-Powered Learning Assistant</title>
+    <style>
+:root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08); /* Light blue */
+  --color-bg-2: rgba(245, 158, 11, 0.08); /* Light yellow */
+  --color-bg-3: rgba(34, 197, 94, 0.08); /* Light green */
+  --color-bg-4: rgba(239, 68, 68, 0.08); /* Light red */
+  --color-bg-5: rgba(147, 51, 234, 0.08); /* Light purple */
+  --color-bg-6: rgba(249, 115, 22, 0.08); /* Light orange */
+  --color-bg-7: rgba(236, 72, 153, 0.08); /* Light pink */
+  --color-bg-8: rgba(6, 182, 212, 0.08); /* Light cyan */
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* RGB versions for opacity control */
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+/* Dark mode colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* RGB versions for opacity control (Dark Mode) */
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    /* Background color tokens (Dark Mode) */
+    --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+    --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+    --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+    --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+    --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+    --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+    --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+    --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+
+    /* Semantic Color Tokens (Dark Mode) */
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+    /* Common style patterns - updated for dark mode */
+    --focus-ring: 0 0 0 3px var(--color-focus-ring);
+    --focus-outline: 2px solid var(--color-primary);
+    --status-bg-opacity: 0.15;
+    --status-border-opacity: 0.25;
+    --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+    /* RGB versions for dark mode */
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+/* Data attribute for manual theme switching */
+[data-color-scheme="dark"] {
+  /* RGB versions for opacity control (dark mode) */
+  --color-gray-400-rgb: 119, 124, 124;
+  --color-teal-300-rgb: 50, 184, 198;
+  --color-gray-300-rgb: 167, 169, 169;
+  --color-gray-200-rgb: 245, 245, 245;
+
+  /* Colorful background palette - Dark Mode */
+  --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+  --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+  --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+  --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+  --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+  --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+  --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+  --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+
+  /* Semantic Color Tokens (Dark Mode) */
+  --color-background: var(--color-charcoal-700);
+  --color-surface: var(--color-charcoal-800);
+  --color-text: var(--color-gray-200);
+  --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+  --color-primary: var(--color-teal-300);
+  --color-primary-hover: var(--color-teal-400);
+  --color-primary-active: var(--color-teal-800);
+  --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+  --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+  --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+  --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+  --color-error: var(--color-red-400);
+  --color-success: var(--color-teal-300);
+  --color-warning: var(--color-orange-400);
+  --color-info: var(--color-gray-300);
+  --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+  --color-btn-primary-text: var(--color-slate-900);
+  --color-card-border: rgba(var(--color-gray-400-rgb), 0.15);
+  --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+  --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+  --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+  /* Common style patterns - updated for dark mode */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* RGB versions for dark mode */
+  --color-success-rgb: var(--color-teal-300-rgb);
+  --color-error-rgb: var(--color-red-400-rgb);
+  --color-warning-rgb: var(--color-orange-400-rgb);
+  --color-info-rgb: var(--color-gray-300-rgb);
+}
+
+[data-color-scheme="light"] {
+  /* RGB versions for opacity control (light mode) */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+  /* RGB versions for light mode */
+  --color-success-rgb: var(--color-teal-500-rgb);
+  --color-error-rgb: var(--color-red-500-rgb);
+  --color-warning-rgb: var(--color-orange-500-rgb);
+  --color-info-rgb: var(--color-slate-500-rgb);
+}
+
+/* Base styles */
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+h2 {
+  font-size: var(--font-size-3xl);
+}
+h3 {
+  font-size: var(--font-size-2xl);
+}
+h4 {
+  font-size: var(--font-size-xl);
+}
+h5 {
+  font-size: var(--font-size-lg);
+}
+h6 {
+  font-size: var(--font-size-md);
+}
+
+p {
+  margin: 0 0 var(--space-16) 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+code,
+pre {
+  font-family: var(--font-family-mono);
+  font-size: calc(var(--font-size-base) * 0.95);
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-sm);
+}
+
+code {
+  padding: var(--space-1) var(--space-4);
+}
+
+pre {
+  padding: var(--space-16);
+  margin: var(--space-16) 0;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  border: none;
+  text-decoration: none;
+  position: relative;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn--primary:active {
+  background: var(--color-primary-active);
+}
+
+.btn--secondary {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.btn--secondary:hover {
+  background: var(--color-secondary-hover);
+}
+
+.btn--secondary:active {
+  background: var(--color-secondary-active);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--outline:hover {
+  background: var(--color-secondary);
+}
+
+.btn--sm {
+  padding: var(--space-4) var(--space-12);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+}
+
+.btn--lg {
+  padding: var(--space-10) var(--space-20);
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-md);
+}
+
+.btn--full-width {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form elements */
+.form-control {
+  display: block;
+  width: 100%;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+textarea.form-control {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+}
+
+select.form-control {
+  padding: var(--space-8) var(--space-12);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: var(--select-caret-light);
+  background-repeat: no-repeat;
+  background-position: right var(--space-12) center;
+  background-size: 16px;
+  padding-right: var(--space-32);
+}
+
+/* Add a dark mode specific caret */
+@media (prefers-color-scheme: dark) {
+  select.form-control {
+    background-image: var(--select-caret-dark);
+  }
+}
+
+/* Also handle data-color-scheme */
+[data-color-scheme="dark"] select.form-control {
+  background-image: var(--select-caret-dark);
+}
+
+[data-color-scheme="light"] select.form-control {
+  background-image: var(--select-caret-light);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  outline: var(--focus-outline);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.form-group {
+  margin-bottom: var(--space-16);
+}
+
+/* Card component */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card__body {
+  padding: var(--space-16);
+}
+
+.card__header,
+.card__footer {
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+/* Status indicators - simplified with CSS variables */
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.status--success {
+  background-color: rgba(
+    var(--color-success-rgb, 33, 128, 141),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-success);
+  border: 1px solid
+    rgba(var(--color-success-rgb, 33, 128, 141), var(--status-border-opacity));
+}
+
+.status--error {
+  background-color: rgba(
+    var(--color-error-rgb, 192, 21, 47),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-error);
+  border: 1px solid
+    rgba(var(--color-error-rgb, 192, 21, 47), var(--status-border-opacity));
+}
+
+.status--warning {
+  background-color: rgba(
+    var(--color-warning-rgb, 168, 75, 47),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-warning);
+  border: 1px solid
+    rgba(var(--color-warning-rgb, 168, 75, 47), var(--status-border-opacity));
+}
+
+.status--info {
+  background-color: rgba(
+    var(--color-info-rgb, 98, 108, 113),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-info);
+  border: 1px solid
+    rgba(var(--color-info-rgb, 98, 108, 113), var(--status-border-opacity));
+}
+
+/* Container layout */
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--space-16);
+  padding-left: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: var(--container-sm);
+  }
+}
+@media (min-width: 768px) {
+  .container {
+    max-width: var(--container-md);
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    max-width: var(--container-lg);
+  }
+}
+@media (min-width: 1280px) {
+  .container {
+    max-width: var(--container-xl);
+  }
+}
+
+/* Utility classes */
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-4 {
+  gap: var(--space-4);
+}
+.gap-8 {
+  gap: var(--space-8);
+}
+.gap-16 {
+  gap: var(--space-16);
+}
+
+.m-0 {
+  margin: 0;
+}
+.mt-8 {
+  margin-top: var(--space-8);
+}
+.mb-8 {
+  margin-bottom: var(--space-8);
+}
+.mx-8 {
+  margin-left: var(--space-8);
+  margin-right: var(--space-8);
+}
+.my-8 {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.p-0 {
+  padding: 0;
+}
+.py-8 {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+.px-8 {
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
+}
+.py-16 {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+.px-16 {
+  padding-left: var(--space-16);
+  padding-right: var(--space-16);
+}
+
+.block {
+  display: block;
+}
+.hidden {
+  display: none;
+}
+
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+/* Dark mode specifics */
+[data-color-scheme="dark"] .btn--outline {
+  border: 1px solid var(--color-border-secondary);
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+    format('woff2');
+}
+
+/* END PERPLEXITY DESIGN SYSTEM */
+:root {
+  /* Design System Colors */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* Custom App Colors */
+  --bg-dark: #0F172A;
+  --bg-card: #1E293B;
+  --bg-card-hover: #2D3B52;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --accent-blue: #3B82F6;
+  --accent-purple: #8B5CF6;
+  --accent-gradient: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+  --border-color: #334155;
+  --success-color: #10B981;
+  --error-color: #EF4444;
+
+  /* Typography */
+  --font-family-base: 'FKGroteskNeue', 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+
+  /* Spacing */
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.5);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2') format('woff2');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Styles */
+.app-header {
+  padding: var(--space-24) var(--space-32);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.8) 100%);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.app-title {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-right: var(--space-12);
+}
+
+.app-tagline {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.version {
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: rgba(59, 130, 246, 0.1);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.language-toggle {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: var(--accent-blue);
+  padding: var(--space-8) var(--space-20);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.language-toggle:hover {
+  background: rgba(59, 130, 246, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: var(--space-32);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Upload Section */
+.upload-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.upload-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-32);
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--duration-normal) var(--ease-standard);
+}
+
+.upload-card:hover {
+  transform: translateY(-4px);
+}
+
+.upload-icon {
+  color: var(--accent-blue);
+  margin-bottom: var(--space-24);
+}
+
+.upload-icon svg {
+  width: 64px;
+  height: 64px;
+}
+
+.upload-title {
+  font-size: 24px;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-12);
+  color: var(--text-primary);
+}
+
+.upload-hint {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-24);
+}
+
+.file-info {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: var(--radius-md);
+  padding: var(--space-16);
+  margin-bottom: var(--space-24);
+}
+
+.file-details {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  text-align: left;
+}
+
+.file-details svg {
+  color: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+.file-text {
+  flex: 1;
+}
+
+.file-name {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.file-size {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.file-input {
+  display: none;
+}
+
+.file-label {
+  display: inline-block;
+  background: rgba(139, 92, 246, 0.1);
+  border: 2px dashed rgba(139, 92, 246, 0.3);
+  color: var(--accent-purple);
+  padding: var(--space-16) var(--space-32);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  margin-bottom: var(--space-24);
+}
+
+.file-label:hover {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(139, 92, 246, 0.5);
+  transform: translateY(-2px);
+}
+
+.file-requirements {
+  margin-bottom: var(--space-24);
+}
+
+.file-requirements p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 4px 0;
+}
+
+.generate-btn {
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  padding: var(--space-16) var(--space-32);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  box-shadow: var(--shadow-md);
+  width: 100%;
+}
+
+.generate-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.generate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tabbed Section */
+.tabbed-section {
+  animation: fadeIn var(--duration-normal) var(--ease-standard);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-nav {
+  display: flex;
+  gap: var(--space-8);
+  margin-bottom: var(--space-24);
+  background: var(--bg-card);
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+}
+
+.tab-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: var(--space-12) var(--space-20);
+  border-radius: var(--radius-base);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  white-space: nowrap;
+}
+
+.tab-button:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--text-primary);
+}
+
+.tab-button.active {
+  background: var(--accent-gradient);
+  color: white;
+}
+
+.tab-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tab-content-wrapper {
+  position: relative;
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn var(--duration-normal) var(--ease-standard);
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.content-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-32);
+  box-shadow: var(--shadow-md);
+}
+
+.content-title {
+  font-size: 22px;
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-24);
+  color: var(--text-primary);
+}
+
+/* Summary Content */
+.summary-content {
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.summary-content p {
+  margin-bottom: var(--space-16);
+}
+
+.summary-content h4 {
+  color: var(--text-primary);
+  margin-top: var(--space-24);
+  margin-bottom: var(--space-12);
+  font-size: 18px;
+}
+
+.summary-content ul {
+  margin-left: var(--space-24);
+  margin-bottom: var(--space-16);
+}
+
+.summary-content li {
+  margin-bottom: var(--space-8);
+}
+
+/* Quiz Styles */
+.quiz-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.quiz-question {
+  background: rgba(59, 130, 246, 0.05);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--space-24);
+}
+
+.question-text {
+  font-size: 18px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-16);
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.option-btn {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.option-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: var(--accent-blue);
+}
+
+.option-btn.correct {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: var(--success-color);
+  color: var(--success-color);
+}
+
+.option-btn.incorrect {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--error-color);
+  color: var(--error-color);
+}
+
+.option-btn:disabled {
+  cursor: not-allowed;
+}
+
+.quiz-result {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--success-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-24);
+  margin-top: var(--space-24);
+  text-align: center;
+}
+
+.quiz-result h4 {
+  font-size: 20px;
+  color: var(--success-color);
+  margin-bottom: var(--space-12);
+}
+
+/* Timetable Styles */
+.timetable-form {
+  background: rgba(139, 92, 246, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--space-24);
+  margin-bottom: var(--space-32);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  margin-bottom: var(--space-16);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--space-8);
+}
+
+.form-group input,
+.form-group select {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: var(--space-12);
+  border-radius: var(--radius-base);
+  font-size: 14px;
+  transition: border-color var(--duration-normal) var(--ease-standard);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent-purple);
+}
+
+.form-submit-btn {
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-base);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  width: 100%;
+}
+
+.form-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.timetable-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: var(--space-32);
+  font-style: italic;
+}
+
+.timetable-item {
+  background: rgba(59, 130, 246, 0.05);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--space-16);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.timetable-item:hover {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.timetable-info {
+  flex: 1;
+}
+
+.timetable-subject {
+  font-size: 18px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-8);
+}
+
+.timetable-details {
+  display: flex;
+  gap: var(--space-16);
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-8);
+}
+
+.timetable-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.timetable-actions {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.delete-btn {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: var(--error-color);
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* Translator Styles */
+.translator-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.translation-direction {
+  display: flex;
+  gap: var(--space-8);
+  justify-content: center;
+}
+
+.direction-btn {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  color: var(--text-secondary);
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-base);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.direction-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.direction-btn.active {
+  background: var(--accent-gradient);
+  color: white;
+  border-color: transparent;
+}
+
+.translation-panels {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.translation-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.translation-panel label {
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+  margin-bottom: var(--space-8);
+}
+
+.translation-panel textarea {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  font-size: 14px;
+  font-family: var(--font-family-base);
+  resize: vertical;
+  transition: border-color var(--duration-normal) var(--ease-standard);
+}
+
+.translation-panel textarea:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.translation-arrow {
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.translate-btn {
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  padding: var(--space-16);
+  border-radius: var(--radius-base);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+}
+
+.translate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(59, 130, 246, 0.2);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-overlay p {
+  margin-top: var(--space-24);
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: var(--space-16);
+    text-align: center;
+  }
+
+  .brand {
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .main-content {
+    padding: var(--space-16);
+  }
+
+  .upload-card {
+    padding: var(--space-24);
+  }
+
+  .tab-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .translation-panels {
+    grid-template-columns: 1fr;
+    gap: var(--space-24);
+  }
+
+  .translation-arrow {
+    transform: rotate(90deg);
+  }
+
+  .timetable-item {
+    flex-direction: column;
+    gap: var(--space-16);
+  }
+
+  .timetable-actions {
+    width: 100%;
+  }
+
+  .delete-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-title {
+    font-size: 24px;
+  }
+
+  .upload-title {
+    font-size: 20px;
+  }
+
+  .content-title {
+    font-size: 18px;
+  }
+}
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="brand">
+                    <h1 class="app-title">LearnSphere AI</h1>
+                    <p class="app-tagline" id="tagline">Your AI-Powered Learning Assistant</p>
+                    <span class="version">v2.0</span>
+                </div>
+                <button class="language-toggle" id="langToggle" aria-label="Toggle Language">
+                    <span id="langToggleText">සිං</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section (Initial View) -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-card">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h2 class="upload-title" id="uploadTitle">Provide Your Notes</h2>
+                    <p class="upload-hint" id="uploadHint">Upload a PDF, image, or document to start.</p>
+                    
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <div class="file-details">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                                <polyline points="13 2 13 9 20 9"></polyline>
+                            </svg>
+                            <div class="file-text">
+                                <div class="file-name" id="fileName"></div>
+                                <div class="file-size" id="fileSize"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="file" id="fileInput" class="file-input" accept=".pdf,.png,.jpg,.jpeg,.webp">
+                    <label for="fileInput" class="file-label">
+                        <span id="fileLabelText">Choose File</span>
+                    </label>
+                    
+                    <div class="file-requirements">
+                        <p id="supportedFiles">Supported: .pdf, .png, .jpg, .jpeg, .webp</p>
+                        <p id="fileSizeLimit">Max file size: 10MB</p>
+                    </div>
+
+                    <button class="generate-btn" id="generateBtn" disabled>
+                        <span id="generateBtnText">Generate Summary &amp; Quiz</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Tabbed Content Section (Hidden Initially) -->
+            <section class="tabbed-section" id="tabbedSection" style="display: none;">
+                <!-- Tab Navigation -->
+                <div class="tab-nav">
+                    <button class="tab-button active" data-tab="summary" id="summaryTabBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <span id="summaryTabText">Summary</span>
+                    </button>
+                    <button class="tab-button" data-tab="quiz" id="quizTabBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        <span id="quizTabText">Quiz</span>
+                    </button>
+                    <button class="tab-button" data-tab="timetable" id="timetableTabBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span id="timetableTabText">Timetable</span>
+                    </button>
+                    <button class="tab-button" data-tab="translator" id="translatorTabBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path>
+                        </svg>
+                        <span id="translatorTabText">Translator</span>
+                    </button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content-wrapper">
+                    <!-- Summary Tab -->
+                    <div class="tab-content active" id="summaryTab">
+                        <div class="content-card">
+                            <h3 class="content-title" id="summaryContentTitle">Document Summary</h3>
+                            <div class="summary-content" id="summaryContent">
+                                <p>Loading summary...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Tab -->
+                    <div class="tab-content" id="quizTab">
+                        <div class="content-card">
+                            <h3 class="content-title" id="quizContentTitle">Knowledge Quiz</h3>
+                            <div class="quiz-container" id="quizContainer">
+                                <!-- Quiz questions will be populated here -->
+                            </div>
+                            <div class="quiz-result" id="quizResult" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Timetable Tab -->
+                    <div class="tab-content" id="timetableTab">
+                        <div class="content-card">
+                            <h3 class="content-title" id="timetableContentTitle">Study Timetable</h3>
+                            
+                            <form class="timetable-form" id="timetableForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="subject" id="subjectLabel">Subject</label>
+                                        <input type="text" id="subject" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="day" id="dayLabel">Day</label>
+                                        <select id="day" required>
+                                            <option value="Monday">Monday</option>
+                                            <option value="Tuesday">Tuesday</option>
+                                            <option value="Wednesday">Wednesday</option>
+                                            <option value="Thursday">Thursday</option>
+                                            <option value="Friday">Friday</option>
+                                            <option value="Saturday">Saturday</option>
+                                            <option value="Sunday">Sunday</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="time" id="timeLabel">Time</label>
+                                        <input type="time" id="time" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="description" id="descriptionLabel">Description</label>
+                                        <input type="text" id="description" placeholder="Optional">
+                                    </div>
+                                </div>
+                                <button type="submit" class="form-submit-btn" id="addScheduleBtn">
+                                    <span id="addScheduleBtnText">Add Schedule</span>
+                                </button>
+                            </form>
+
+                            <div class="timetable-list" id="timetableList">
+                                <p class="empty-state" id="emptyTimetable">No schedules added yet. Create your first one!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Translator Tab -->
+                    <div class="tab-content" id="translatorTab">
+                        <div class="content-card">
+                            <h3 class="content-title" id="translatorContentTitle">Language Translator</h3>
+                            
+                            <div class="translator-container">
+                                <div class="translation-direction">
+                                    <button class="direction-btn active" id="enToSi" data-direction="en-si">
+                                        English → Sinhala
+                                    </button>
+                                    <button class="direction-btn" id="siToEn" data-direction="si-en">
+                                        Sinhala → English
+                                    </button>
+                                </div>
+
+                                <div class="translation-panels">
+                                    <div class="translation-panel">
+                                        <label id="inputLabel">Input Text</label>
+                                        <textarea id="inputText" rows="6" placeholder="Enter text to translate..."></textarea>
+                                    </div>
+                                    <div class="translation-arrow">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div class="translation-panel">
+                                        <label id="outputLabel">Translation</label>
+                                        <textarea id="outputText" rows="6" readonly placeholder="Translation will appear here..."></textarea>
+                                    </div>
+                                </div>
+
+                                <button class="translate-btn" id="translateBtn">
+                                    <span id="translateBtnText">Translate</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p id="loadingText">Generating...</p>
+    </div>
+
+    <script src="app.js"></script>
+
+    <script>
+// Application State
+let currentLanguage = 'en';
+let uploadedFile = null;
+let timetableData = [];
+let currentTranslationDirection = 'en-si';
+let quizAnswers = [];
+
+// UI Text Translations
+const translations = {
+  en: {
+    tagline: 'Your AI-Powered Learning Assistant',
+    uploadTitle: 'Provide Your Notes',
+    uploadHint: 'Upload a PDF, image, or document to start.',
+    supportedFiles: 'Supported: .pdf, .png, .jpg, .jpeg, .webp',
+    fileSizeLimit: 'Max file size: 10MB',
+    generateButton: 'Generate Summary & Quiz',
+    generating: 'Generating...',
+    summaryTab: 'Summary',
+    quizTab: 'Quiz',
+    timetableTab: 'Timetable',
+    translatorTab: 'Translator',
+    languageToggle: 'සිං',
+    chooseFile: 'Choose File',
+    summaryTitle: 'Document Summary',
+    quizTitle: 'Knowledge Quiz',
+    timetableTitle: 'Study Timetable',
+    translatorTitle: 'Language Translator',
+    subjectLabel: 'Subject',
+    dayLabel: 'Day',
+    timeLabel: 'Time',
+    descriptionLabel: 'Description',
+    addSchedule: 'Add Schedule',
+    emptyTimetable: 'No schedules added yet. Create your first one!',
+    inputLabel: 'Input Text',
+    outputLabel: 'Translation',
+    translate: 'Translate',
+    delete: 'Delete'
+  },
+  si: {
+    tagline: 'ඔබගේ AI බලගැන්වූ ඉගෙනුම් සහායක',
+    uploadTitle: 'ඔබගේ සටහන් ලබා දෙන්න',
+    uploadHint: 'ආරම්භ කිරීමට PDF, රූපයක් හෝ ලේඛනයක් උඩුගත කරන්න.',
+    supportedFiles: 'සහාය දක්වන්නේ: .pdf, .png, .jpg, .jpeg, .webp',
+    fileSizeLimit: 'උපරිම ගොනු ප්‍රමාණය: 10MB',
+    generateButton: 'සාරාංශය සහ ප්‍රශ්නාවලිය ජනනය කරන්න',
+    generating: 'ජනනය වෙමින්...',
+    summaryTab: 'සාරාංශය',
+    quizTab: 'ප්‍රශ්නාවලිය',
+    timetableTab: 'කාලසටහන',
+    translatorTab: 'පරිවර්තකය',
+    languageToggle: 'EN',
+    chooseFile: 'ගොනුව තෝරන්න',
+    summaryTitle: 'ලේඛන සාරාංශය',
+    quizTitle: 'දැනුම ප්‍රශ්නාවලිය',
+    timetableTitle: 'අධ්‍යයන කාලසටහන',
+    translatorTitle: 'භාෂා පරිවර්තකය',
+    subjectLabel: 'විෂයය',
+    dayLabel: 'දිනය',
+    timeLabel: 'වේලාව',
+    descriptionLabel: 'විස්තරය',
+    addSchedule: 'කාලසටහන එකතු කරන්න',
+    emptyTimetable: 'තවමත් කාලසටහන් එකතු කර නැත. ඔබේ පළමුවැන්න සාදන්න!',
+    inputLabel: 'ආදාන පෙළ',
+    outputLabel: 'පරිවර්තනය',
+    translate: 'පරිවර්තනය කරන්න',
+    delete: 'මකන්න'
+  }
+};
+
+// Sample quiz questions
+const sampleQuizQuestions = [
+  {
+    question: 'What is the main topic of the uploaded document?',
+    question_si: 'උඩුගත කළ ලේඛනයේ ප්‍රධාන මාතෘකාව කුමක්ද?',
+    options: ['Machine Learning', 'Data Science', 'Web Development', 'Cloud Computing'],
+    options_si: ['යන්ත්‍ර ඉගෙනීම', 'දත්ත විද්‍යාව', 'වෙබ් සංවර්ධනය', 'වලාකුළු පරිගණකකරණය'],
+    correct: 0
+  },
+  {
+    question: 'Which concept is most emphasized in the content?',
+    question_si: 'අන්තර්ගතයේ වඩාත් අවධාරණය කරන්නේ කුමන සංකල්පයද?',
+    options: ['Algorithms', 'Neural Networks', 'Database Design', 'User Interface'],
+    options_si: ['ඇල්ගොරිතම', 'ස්නායු ජාල', 'දත්ත සමුදාය සැලසුම', 'පරිශීලක අතුරු මුහුණත'],
+    correct: 1
+  },
+  {
+    question: 'What is a key application mentioned?',
+    question_si: 'සඳහන් කර ඇති ප්‍රධාන යෙදුමක් කුමක්ද?',
+    options: ['Image Recognition', 'Text Processing', 'Data Visualization', 'Network Security'],
+    options_si: ['රූප හඳුනාගැනීම', 'පෙළ සැකසීම', 'දත්ත දෘශ්‍යකරණය', 'ජාල ආරක්ෂාව'],
+    correct: 0
+  }
+];
+
+// Sample translation pairs
+const sampleTranslations = {
+  'en-si': {
+    'hello': 'ආයුබෝවන්',
+    'good morning': 'සුබ උදෑසනක්',
+    'thank you': 'ස්තූතියි',
+    'how are you': 'ඔබට කෙසේද',
+    'i am learning': 'මම ඉගෙන ගන්නවා',
+    'this is my book': 'මේක මගේ පොත',
+    'education': 'අධ්‍යාපනය',
+    'study': 'අධ්‍යයනය',
+    'teacher': 'ගුරුවරයා',
+    'student': 'ශිෂ්‍යයා'
+  },
+  'si-en': {
+    'ආයුබෝවන්': 'hello',
+    'සුබ උදෑසනක්': 'good morning',
+    'ස්තූතියි': 'thank you',
+    'ඔබට කෙසේද': 'how are you',
+    'මම ඉගෙන ගන්නවා': 'i am learning',
+    'මේක මගේ පොත': 'this is my book',
+    'අධ්‍යාපනය': 'education',
+    'අධ්‍යයනය': 'study',
+    'ගුරුවරයා': 'teacher',
+    'ශිෂ්‍යයා': 'student'
+  }
+};
+
+// Initialize Application
+document.addEventListener('DOMContentLoaded', () => {
+  initializeEventListeners();
+  updateLanguage();
+});
+
+// Event Listeners
+function initializeEventListeners() {
+  // Language toggle
+  document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+
+  // File input
+  document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+
+  // Generate button
+  document.getElementById('generateBtn').addEventListener('click', generateContent);
+
+  // Tab navigation
+  document.querySelectorAll('.tab-button').forEach(button => {
+    button.addEventListener('click', () => switchTab(button.dataset.tab));
+  });
+
+  // Timetable form
+  document.getElementById('timetableForm').addEventListener('submit', handleTimetableSubmit);
+
+  // Translation direction buttons
+  document.querySelectorAll('.direction-btn').forEach(btn => {
+    btn.addEventListener('click', () => setTranslationDirection(btn.dataset.direction));
+  });
+
+  // Translate button
+  document.getElementById('translateBtn').addEventListener('click', translateText);
+}
+
+// Language Functions
+function toggleLanguage() {
+  currentLanguage = currentLanguage === 'en' ? 'si' : 'en';
+  updateLanguage();
+}
+
+function updateLanguage() {
+  const lang = translations[currentLanguage];
+  
+  // Update header
+  document.getElementById('tagline').textContent = lang.tagline;
+  document.getElementById('langToggleText').textContent = lang.languageToggle;
+  
+  // Update upload section
+  document.getElementById('uploadTitle').textContent = lang.uploadTitle;
+  document.getElementById('uploadHint').textContent = lang.uploadHint;
+  document.getElementById('supportedFiles').textContent = lang.supportedFiles;
+  document.getElementById('fileSizeLimit').textContent = lang.fileSizeLimit;
+  document.getElementById('generateBtnText').textContent = lang.generateButton;
+  document.getElementById('fileLabelText').textContent = lang.chooseFile;
+  
+  // Update tab labels
+  document.getElementById('summaryTabText').textContent = lang.summaryTab;
+  document.getElementById('quizTabText').textContent = lang.quizTab;
+  document.getElementById('timetableTabText').textContent = lang.timetableTab;
+  document.getElementById('translatorTabText').textContent = lang.translatorTab;
+  
+  // Update content titles
+  document.getElementById('summaryContentTitle').textContent = lang.summaryTitle;
+  document.getElementById('quizContentTitle').textContent = lang.quizTitle;
+  document.getElementById('timetableContentTitle').textContent = lang.timetableTitle;
+  document.getElementById('translatorContentTitle').textContent = lang.translatorTitle;
+  
+  // Update form labels
+  document.getElementById('subjectLabel').textContent = lang.subjectLabel;
+  document.getElementById('dayLabel').textContent = lang.dayLabel;
+  document.getElementById('timeLabel').textContent = lang.timeLabel;
+  document.getElementById('descriptionLabel').textContent = lang.descriptionLabel;
+  document.getElementById('addScheduleBtnText').textContent = lang.addSchedule;
+  
+  // Update translator labels
+  document.getElementById('inputLabel').textContent = lang.inputLabel;
+  document.getElementById('outputLabel').textContent = lang.outputLabel;
+  document.getElementById('translateBtnText').textContent = lang.translate;
+  
+  // Update empty state
+  const emptyState = document.querySelector('.empty-state');
+  if (emptyState && emptyState.id === 'emptyTimetable') {
+    emptyState.textContent = lang.emptyTimetable;
+  }
+  
+  // Refresh timetable if exists
+  if (timetableData.length > 0) {
+    renderTimetable();
+  }
+  
+  // Refresh quiz if it exists
+  const quizContainer = document.getElementById('quizContainer');
+  if (quizContainer.children.length > 0) {
+    renderQuiz();
+  }
+}
+
+// File Handling
+function handleFileSelect(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  // Validate file size (10MB)
+  const maxSize = 10 * 1024 * 1024; // 10MB in bytes
+  if (file.size > maxSize) {
+    alert(currentLanguage === 'en' ? 'File size exceeds 10MB limit!' : 'ගොනු ප්‍රමාණය 10MB සීමාව ඉක්මවයි!');
+    event.target.value = '';
+    return;
+  }
+  
+  // Validate file type
+  const validTypes = ['application/pdf', 'image/png', 'image/jpg', 'image/jpeg', 'image/webp'];
+  if (!validTypes.includes(file.type)) {
+    alert(currentLanguage === 'en' ? 'Invalid file type! Please upload PDF or image files.' : 'වලංගු නොවන ගොනු වර්ගය! කරුණාකර PDF හෝ රූප ගොනු උඩුගත කරන්න.');
+    event.target.value = '';
+    return;
+  }
+  
+  uploadedFile = file;
+  
+  // Display file info
+  document.getElementById('fileName').textContent = file.name;
+  document.getElementById('fileSize').textContent = formatFileSize(file.size);
+  document.getElementById('fileInfo').style.display = 'block';
+  
+  // Enable generate button
+  document.getElementById('generateBtn').disabled = false;
+}
+
+function formatFileSize(bytes) {
+  if (bytes === 0) return '0 Bytes';
+  const k = 1024;
+  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+}
+
+// Content Generation
+function generateContent() {
+  if (!uploadedFile) return;
+  
+  // Show loading overlay
+  const loadingOverlay = document.getElementById('loadingOverlay');
+  const loadingText = document.getElementById('loadingText');
+  loadingText.textContent = translations[currentLanguage].generating;
+  loadingOverlay.style.display = 'flex';
+  
+  // Simulate AI processing
+  setTimeout(() => {
+    // Generate summary
+    generateSummary();
+    
+    // Generate quiz
+    renderQuiz();
+    
+    // Hide upload section and show tabbed section
+    document.getElementById('uploadSection').style.display = 'none';
+    document.getElementById('tabbedSection').style.display = 'block';
+    
+    // Hide loading overlay
+    loadingOverlay.style.display = 'none';
+    
+    // Switch to summary tab
+    switchTab('summary');
+  }, 2000);
+}
+
+function generateSummary() {
+  const summaryContent = document.getElementById('summaryContent');
+  
+  if (currentLanguage === 'en') {
+    summaryContent.innerHTML = `
+      <p>This document provides a comprehensive overview of modern learning methodologies and educational technologies. The content explores various approaches to self-directed learning and the integration of artificial intelligence in educational contexts.</p>
+      
+      <h4>Key Topics:</h4>
+      <ul>
+        <li><strong>Machine Learning Fundamentals:</strong> Introduction to basic concepts, algorithms, and practical applications in data analysis and pattern recognition.</li>
+        <li><strong>Neural Networks:</strong> Detailed exploration of artificial neural networks, their architecture, and how they simulate human learning processes.</li>
+        <li><strong>Study Techniques:</strong> Evidence-based strategies for effective learning, including spaced repetition, active recall, and metacognitive practices.</li>
+        <li><strong>Technology Integration:</strong> How modern tools and AI assistants can enhance the learning experience and improve knowledge retention.</li>
+      </ul>
+      
+      <h4>Main Conclusions:</h4>
+      <p>The document emphasizes the importance of combining traditional study methods with modern technological tools. It highlights that successful learning requires both consistent practice and the intelligent use of AI-powered resources to supplement understanding and accelerate knowledge acquisition.</p>
+      
+      <p><strong>File analyzed:</strong> ${uploadedFile.name}</p>
+    `;
+  } else {
+    summaryContent.innerHTML = `
+      <p>මෙම ලේඛනය නවීන ඉගෙනුම් ක්‍රමවේද සහ අධ්‍යාපනික තාක්ෂණයන් පිළිබඳ සවිස්තරාත්මක දළ විශ්ලේෂණයක් සපයයි. අන්තර්ගතය ස්වයං-මාර්ගගත ඉගෙනීමට විවිධ ප්‍රවේශයන් සහ අධ්‍යාපනික සන්දර්භයන්හි කෘතිම බුද්ධිය ඒකාබද්ධ කිරීම ගවේෂණය කරයි.</p>
+      
+      <h4>ප්‍රධාන මාතෘකා:</h4>
+      <ul>
+        <li><strong>යන්ත්‍ර ඉගෙනීමේ මූලධර්ම:</strong> දත්ත විශ්ලේෂණය සහ රටාව හඳුනා ගැනීමේ මූලික සංකල්ප, ඇල්ගොරිතම සහ ප්‍රායෝගික යෙදුම් හඳුන්වා දීම.</li>
+        <li><strong>ස්නායු ජාල:</strong> කෘතිම ස්නායු ජාල, ඒවායේ ගෘහ නිර්මාණ ශිල්පය සහ ඒවා මානව ඉගෙනීමේ ක්‍රියාවලීන් අනුකරණය කරන ආකාරය පිළිබඳ සවිස්තරාත්මක ගවේෂණය.</li>
+        <li><strong>අධ්‍යයන ශිල්පීය ක්‍රම:</strong> ඵලදායී ඉගෙනීම සඳහා සාක්ෂි පදනම් වූ උපාය මාර්ග, ඇතුළත් වන්නේ පරතරය පුනරාවර්තනය, ක්‍රියාකාරී නැවත කැඳවීම සහ මෙටාකොග්නිටිව් භාවිතයන්.</li>
+        <li><strong>තාක්ෂණ ඒකාබද්ධතාව:</strong> නවීන මෙවලම් සහ AI සහායකයන් ඉගෙනුම් අත්දැකීම වැඩි දියුණු කර දැනුම රඳවා තබා ගැනීම වැඩිදියුණු කළ හැකි ආකාරය.</li>
+      </ul>
+      
+      <h4>ප්‍රධාන නිගමන:</h4>
+      <p>ලේඛනය නවීන තාක්ෂණික මෙවලම් සමඟ සම්ප්‍රදායික අධ්‍යයන ක්‍රම ඒකාබද්ධ කිරීමේ වැදගත්කම අවධාරණය කරයි. සාර්ථක ඉගෙනීම සඳහා අඛණ්ඩ පුහුණුව සහ අවබෝධය අතිරේක කිරීමට සහ දැනුම අත්පත් කර ගැනීම වේගවත් කිරීමට AI-බලගැන්වූ සම්පත් බුද්ධිමත් භාවිතය යන දෙකම අවශ්‍ය බව එය අවධාරණය කරයි.</p>
+      
+      <p><strong>විශ්ලේෂණය කළ ගොනුව:</strong> ${uploadedFile.name}</p>
+    `;
+  }
+}
+
+function renderQuiz() {
+  const quizContainer = document.getElementById('quizContainer');
+  quizContainer.innerHTML = '';
+  quizAnswers = [];
+  
+  sampleQuizQuestions.forEach((q, index) => {
+    const questionDiv = document.createElement('div');
+    questionDiv.className = 'quiz-question';
+    
+    const questionText = document.createElement('div');
+    questionText.className = 'question-text';
+    questionText.textContent = `${index + 1}. ${currentLanguage === 'en' ? q.question : q.question_si}`;
+    questionDiv.appendChild(questionText);
+    
+    const optionsDiv = document.createElement('div');
+    optionsDiv.className = 'quiz-options';
+    
+    const options = currentLanguage === 'en' ? q.options : q.options_si;
+    options.forEach((option, optIndex) => {
+      const optionBtn = document.createElement('button');
+      optionBtn.className = 'option-btn';
+      optionBtn.textContent = option;
+      optionBtn.addEventListener('click', () => handleQuizAnswer(index, optIndex, q.correct, optionBtn, optionsDiv));
+      optionsDiv.appendChild(optionBtn);
+    });
+    
+    questionDiv.appendChild(optionsDiv);
+    quizContainer.appendChild(questionDiv);
+  });
+}
+
+function handleQuizAnswer(questionIndex, selectedOption, correctOption, buttonElement, optionsDiv) {
+  // Disable all buttons in this question
+  const buttons = optionsDiv.querySelectorAll('.option-btn');
+  buttons.forEach(btn => btn.disabled = true);
+  
+  // Mark correct and incorrect answers
+  if (selectedOption === correctOption) {
+    buttonElement.classList.add('correct');
+    quizAnswers[questionIndex] = true;
+  } else {
+    buttonElement.classList.add('incorrect');
+    buttons[correctOption].classList.add('correct');
+    quizAnswers[questionIndex] = false;
+  }
+  
+  // Check if all questions are answered
+  if (quizAnswers.filter(a => a !== undefined).length === sampleQuizQuestions.length) {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  const correctCount = quizAnswers.filter(a => a === true).length;
+  const totalCount = sampleQuizQuestions.length;
+  const percentage = Math.round((correctCount / totalCount) * 100);
+  
+  const resultDiv = document.getElementById('quizResult');
+  
+  if (currentLanguage === 'en') {
+    resultDiv.innerHTML = `
+      <h4>Quiz Complete!</h4>
+      <p>You scored ${correctCount} out of ${totalCount} (${percentage}%)</p>
+      <p>${percentage >= 70 ? 'Great job! You have a good understanding of the material.' : 'Keep studying! Review the summary to improve your understanding.'}</p>
+    `;
+  } else {
+    resultDiv.innerHTML = `
+      <h4>ප්‍රශ්නාවලිය සම්පූර්ණයි!</h4>
+      <p>ඔබ ${totalCount} න් ${correctCount} ලබා ගත්තා (${percentage}%)</p>
+      <p>${percentage >= 70 ? 'විශිෂ්ටයි! ඔබට ද්‍රව්‍ය පිළිබඳ හොඳ අවබෝධයක් ඇත.' : 'අධ්‍යයනය කරගෙන යන්න! ඔබේ අවබෝධය වැඩි දියුණු කිරීමට සාරාංශය සමාලෝචනය කරන්න.'}</p>
+    `;
+  }
+  
+  resultDiv.style.display = 'block';
+}
+
+// Tab Switching
+function switchTab(tabName) {
+  // Update tab buttons
+  document.querySelectorAll('.tab-button').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.dataset.tab === tabName) {
+      btn.classList.add('active');
+    }
+  });
+  
+  // Update tab content
+  document.querySelectorAll('.tab-content').forEach(content => {
+    content.classList.remove('active');
+    if (content.id === tabName + 'Tab') {
+      content.classList.add('active');
+    }
+  });
+}
+
+// Timetable Functions
+function handleTimetableSubmit(event) {
+  event.preventDefault();
+  
+  const subject = document.getElementById('subject').value.trim();
+  const day = document.getElementById('day').value;
+  const time = document.getElementById('time').value;
+  const description = document.getElementById('description').value.trim();
+  
+  if (!subject || !day || !time) {
+    alert(currentLanguage === 'en' ? 'Please fill in all required fields!' : 'කරුණාකර සියලුම අවශ්‍ය ක්ෂේත්‍ර පුරවන්න!');
+    return;
+  }
+  
+  const newSchedule = {
+    id: Date.now(),
+    subject,
+    day,
+    time,
+    description
+  };
+  
+  timetableData.push(newSchedule);
+  renderTimetable();
+  
+  // Reset form
+  event.target.reset();
+}
+
+function renderTimetable() {
+  const timetableList = document.getElementById('timetableList');
+  
+  if (timetableData.length === 0) {
+    timetableList.innerHTML = `<p class="empty-state" id="emptyTimetable">${translations[currentLanguage].emptyTimetable}</p>`;
+    return;
+  }
+  
+  timetableList.innerHTML = '';
+  
+  // Sort by day and time
+  const dayOrder = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const sortedData = [...timetableData].sort((a, b) => {
+    const dayDiff = dayOrder.indexOf(a.day) - dayOrder.indexOf(b.day);
+    if (dayDiff !== 0) return dayDiff;
+    return a.time.localeCompare(b.time);
+  });
+  
+  sortedData.forEach(schedule => {
+    const itemDiv = document.createElement('div');
+    itemDiv.className = 'timetable-item';
+    
+    const infoDiv = document.createElement('div');
+    infoDiv.className = 'timetable-info';
+    
+    const subjectDiv = document.createElement('div');
+    subjectDiv.className = 'timetable-subject';
+    subjectDiv.textContent = schedule.subject;
+    infoDiv.appendChild(subjectDiv);
+    
+    const detailsDiv = document.createElement('div');
+    detailsDiv.className = 'timetable-details';
+    detailsDiv.innerHTML = `<span>📅 ${schedule.day}</span><span>🕐 ${formatTime(schedule.time)}</span>`;
+    infoDiv.appendChild(detailsDiv);
+    
+    if (schedule.description) {
+      const descDiv = document.createElement('div');
+      descDiv.className = 'timetable-description';
+      descDiv.textContent = schedule.description;
+      infoDiv.appendChild(descDiv);
+    }
+    
+    itemDiv.appendChild(infoDiv);
+    
+    const actionsDiv = document.createElement('div');
+    actionsDiv.className = 'timetable-actions';
+    
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'delete-btn';
+    deleteBtn.textContent = translations[currentLanguage].delete;
+    deleteBtn.addEventListener('click', () => deleteTimetableItem(schedule.id));
+    actionsDiv.appendChild(deleteBtn);
+    
+    itemDiv.appendChild(actionsDiv);
+    timetableList.appendChild(itemDiv);
+  });
+}
+
+function formatTime(time) {
+  const [hours, minutes] = time.split(':');
+  const hour = parseInt(hours);
+  const ampm = hour >= 12 ? 'PM' : 'AM';
+  const displayHour = hour > 12 ? hour - 12 : (hour === 0 ? 12 : hour);
+  return `${displayHour}:${minutes} ${ampm}`;
+}
+
+function deleteTimetableItem(id) {
+  timetableData = timetableData.filter(item => item.id !== id);
+  renderTimetable();
+}
+
+// Translation Functions
+function setTranslationDirection(direction) {
+  currentTranslationDirection = direction;
+  
+  document.querySelectorAll('.direction-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.dataset.direction === direction) {
+      btn.classList.add('active');
+    }
+  });
+  
+  // Clear translation
+  document.getElementById('outputText').value = '';
+}
+
+function translateText() {
+  const inputText = document.getElementById('inputText').value.trim().toLowerCase();
+  const outputText = document.getElementById('outputText');
+  
+  if (!inputText) {
+    alert(currentLanguage === 'en' ? 'Please enter text to translate!' : 'පරිවර්තනය කිරීමට පෙළ ඇතුළත් කරන්න!');
+    return;
+  }
+  
+  // Simple translation using sample data
+  const translations = sampleTranslations[currentTranslationDirection];
+  let result = '';
+  
+  // Try to find exact match first
+  if (translations[inputText]) {
+    result = translations[inputText];
+  } else {
+    // Try to find partial matches
+    const words = inputText.split(' ');
+    const translatedWords = words.map(word => translations[word] || word);
+    result = translatedWords.join(' ');
+    
+    if (result === inputText) {
+      result = currentLanguage === 'en' 
+        ? '(Translation not available in demo mode)' 
+        : '(ආදර්ශ ප්‍රකාරයේ පරිවර්තනය නොමැත)';
+    }
+  }
+  
+  outputText.value = result;
+}
+
+// Initialize the app
+console.log('LearnSphere AI initialized successfully!');
+    </script>
+</body>
+</html>
